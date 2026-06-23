@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Talento — Donde el Potencial se Encuentra con su Propósito</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dark: #8B6914;
+  --black: #0A0A0A;
+  --dark: #111111;
+  --dark2: #1A1A1A;
+  --dark3: #222222;
+  --cream: #F5E6C8;
+  --text: #D4B896;
+  --white: #FFFFFF;
+  --glow: 0 0 30px rgba(201,168,76,0.4);
+  --glow-strong: 0 0 60px rgba(201,168,76,0.6);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: 'Raleway', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.1s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99998;
+  transition: all 0.15s ease;
+}
+
+/* PARTICLES */
+#particles {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+}
+
+/* MUSIC BUTTON */
+#music-btn {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  z-index: 9999;
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--glow);
+  animation: pulse-btn 2s infinite;
+  transition: transform 0.3s;
+}
+#music-btn:hover { transform: scale(1.15); }
+#music-btn i { color: #000; font-size: 22px; }
+@keyframes pulse-btn {
+  0%,100% { box-shadow: 0 0 20px rgba(201,168,76,0.5); }
+  50% { box-shadow: 0 0 40px rgba(201,168,76,0.9); }
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 40px;
+  height: 75px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  transition: all 0.4s;
+}
+nav.scrolled {
+  height: 60px;
+  background: rgba(10,10,10,0.97);
+  border-bottom-color: rgba(201,168,76,0.3);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  color: #000;
+  font-size: 16px;
+  box-shadow: var(--glow);
+}
+.nav-logo-text {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: #000 !important;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  transition: all 0.3s !important;
+  box-shadow: var(--glow);
+}
+.nav-cta:hover { box-shadow: var(--glow-strong); transform: translateY(-2px); }
+.nav-cta::after { display: none !important; }
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none; border: none;
+}
+.hamburger span {
+  width: 26px; height: 2px;
+  background: var(--gold);
+  transition: all 0.3s;
+  display: block;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 75px; left: 0; right: 0;
+  background: rgba(10,10,10,0.98);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  padding: 30px 40px;
+  flex-direction: column; gap: 24px;
+  z-index: 999;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--gold); }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  padding-top: 75px;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(139,105,20,0.06) 0%, transparent 50%),
+              linear-gradient(180deg, #0A0A0A 0%, #111111 100%);
+}
+
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: 
+    linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 40px 24px;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1px solid rgba(201,168,76,0.3);
+  background: rgba(201,168,76,0.05);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 30px;
+  animation: fadeInUp 0.8s ease both;
+}
+.hero-badge i { font-size: 10px; }
+
+.hero-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(42px, 8vw, 96px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--white);
+  animation: fadeInUp 0.8s 0.2s ease both;
+}
+.hero-title span {
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-light) 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: clamp(13px, 2vw, 17px);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 16px 0 28px;
+  animation: fadeInUp 0.8s 0.35s ease both;
+}
+
+.hero-desc {
+  font-size: clamp(14px, 2vw, 18px);
+  line-height: 1.8;
+  color: rgba(212,184,150,0.7);
+  max-width: 600px;
+  margin: 0 auto 44px;
+  animation: fadeInUp 0.8s 0.5s ease both;
+}
+
+.hero-btns {
+  display: flex; align-items: center; justify-content: center;
+  gap: 20px; flex-wrap: wrap;
+  animation: fadeInUp 0.8s 0.65s ease both;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  color: #000;
+  padding: 16px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  box-shadow: var(--glow);
+  transition: all 0.3s;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: var(--glow-strong); }
+
+.btn-secondary {
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold);
+  padding: 16px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  display: inline-flex; align-items: center; gap: 10px;
+  backdrop-filter: blur(10px);
+}
+.btn-secondary:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); transform: translateY(-3px); }
+
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 10px; letter-spacing: 3px; color: var(--gold);
+  text-transform: uppercase;
+  animation: fadeIn 1s 1.2s ease both;
+}
+.hero-scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollLine 2s infinite;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* FLOATING MASCOT */
+.hero-mascot {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 120px;
+  animation: float 4s ease-in-out infinite, fadeInRight 1s 0.5s ease both;
+  filter: drop-shadow(0 0 30px rgba(201,168,76,0.5));
+  z-index: 2;
+}
+@keyframes float {
+  0%,100% { transform: translateY(-50%) translateY(0); }
+  50% { transform: translateY(-50%) translateY(-20px); }
+}
+
+/* STATS BAR */
+.stats-bar {
+  position: relative; z-index: 2;
+  background: rgba(201,168,76,0.05);
+  border-top: 1px solid rgba(201,168,76,0.15);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  padding: 40px 60px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.stat-item {
+  text-align: center;
+  padding: 20px;
+  border-right: 1px solid rgba(201,168,76,0.1);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 900;
+  color: var(--gold);
+  display: block;
+}
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(212,184,150,0.6);
+  margin-top: 6px;
+}
+
+/* SECTION BASE */
+section {
+  position: relative;
+  padding: 100px 60px;
+  z-index: 1;
+}
+@media (max-width: 768px) { section { padding: 70px 24px; } }
+
+.section-label {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.section-label::before, .section-label::after {
+  content: '';
+  width: 30px; height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(28px, 5vw, 56px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.section-title span {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-desc {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(212,184,150,0.7);
+  max-width: 600px;
+}
+
+/* CAROUSEL */
+#carousel-section {
+  padding: 60px 0;
+  background: var(--dark);
+  overflow: hidden;
+}
+.carousel-title {
+  text-align: center;
+  padding: 0 60px 50px;
+}
+.carousel-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+.carousel-track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  padding: 0 60px;
+}
+.carousel-slide {
+  min-width: 340px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.carousel-slide-inner {
+  background: linear-gradient(135deg, var(--dark2), var(--dark3));
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 16px;
+  padding: 40px 32px;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.carousel-slide-inner::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.carousel-slide:hover .carousel-slide-inner {
+  border-color: rgba(201,168,76,0.4);
+  box-shadow: var(--glow);
+  transform: translateY(-6px);
+}
+.carousel-slide:hover .carousel-slide-inner::before { transform: scaleX(1); }
+.slide-icon {
+  width: 56px; height: 56px;
+  background: rgba(201,168,76,0.1);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.2);
+}
+.slide-content h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.slide-content p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(212,184,150,0.65);
+}
+.slide-tag {
+  display: inline-block;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.carousel-controls {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+  padding: 0 60px;
+}
+.carousel-btn {
+  width: 48px; height: 48px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 50%;
+  color: var(--gold);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+.carousel-btn:hover { background: var(--gold); color: #000; box-shadow: var(--glow); }
+.carousel-dots { display: flex; gap: 8px; }
+.carousel-dot {
+  width: 8px; height: 8px;
+  background: rgba(201,168,76,0.2);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.carousel-dot.active { background: var(--gold); width: 24px; border-radius: 4px; }
+
+/* PROPOSITO */
+#proposito {
+  background: var(--black);
+}
+.proposito-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.proposito-quote {
+  border-left: 3px solid var(--gold);
+  padding-left: 30px;
+  margin: 30px 0;
+}
+.proposito-quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(16px, 2vw, 22px);
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--cream);
+}
+.proposito-visual {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.proposito-circle {
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
+  border: 1px solid rgba(201,168,76,0.2);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  animation: spin-slow 20s linear infinite;
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.proposito-circle-inner {
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.05);
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; justify-content: center;
+  animation: spin-slow 20s linear infinite reverse;
+}
+.proposito-emoji {
+  font-size: 72px;
+  animation: spin-slow 20s linear infinite;
+  filter: drop-shadow(0 0 20px rgba(201,168,76,0.6));
+}
+
+/* ADN */
+#adn {
+  background: var(--dark);
+}
+.adn-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 60px;
+  max-width: 1100px;
+  margin-left: auto; margin-right: auto;
+}
+.adn-card {
+  background: linear-gradient(135deg, var(--dark2), var(--dark3));
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 20px;
+  padding: 44px 32px;
+  text-align: center;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.adn-card::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.adn-card:hover { transform: translateY(-10px); box-shadow: var(--glow); border-color: rgba(201,168,76,0.4); }
+.adn-card:hover::before { transform: scaleX(1); }
+.adn-icon {
+  width: 72px; height: 72px;
+  background: rgba(201,168,76,0.08);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px;
+  color: var(--gold);
+  margin: 0 auto 24px;
+  border: 1px solid rgba(201,168,76,0.2);
+  transition: all 0.4s;
+}
+.adn-card:hover .adn-icon { background: rgba(201,168,76,0.15); box-shadow: var(--glow); }
+.adn-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+.adn-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(212,184,150,0.65);
+}
+
+/* MISION VISION */
+#mision {
+  background: var(--black);
+  overflow: hidden;
+}
+.mv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 60px auto 0;
+}
+.mv-card {
+  background: linear-gradient(135deg, var(--dark2), var(--dark3));
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 24px;
+  padding: 50px 40px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+.mv-card:hover { box-shadow: var(--glow); border-color: rgba(201,168,76,0.4); }
+.mv-card-bg {
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.mv-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.25);
+  color: var(--gold);
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.mv-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(18px, 2.5vw, 28px);
+  color: var(--white);
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+.mv-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(212,184,150,0.65);
+}
+
+/* CULTURA */
+#cultura {
+  background: var(--dark);
+}
+.cultura-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 1000px;
+  margin: 60px auto 0;
+}
+.cultura-card {
+  background: linear-gradient(135deg, var(--dark2), var(--dark3));
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: 20px;
+  padding: 36px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  transition: all 0.4s;
+}
+.cultura-card:hover { border-color: rgba(201,168,76,0.35); box-shadow: var(--glow); transform: translateX(8px); }
+.cultura-num {
+  font-family: 'Cinzel', serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: rgba(201,168,76,0.15);
+  line-height: 1;
+  min-width: 48px;
+}
+.cultura-text h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+.cultura-text p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(212,184,150,0.6);
+}
+
+/* HISTORIA */
+#historia {
+  background: var(--black);
+}
+.historia-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.historia-text {
+  background: linear-gradient(135deg, var(--dark2), var(--dark3));
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 24px;
+  padding: 60px;
+  margin-top: 50px;
+  position: relative;
+  overflow: hidden;
+}
+.historia-text::before {
+  content: '"';
+  position: absolute;
+  top: 20px; left: 30px;
+  font-family: 'Cinzel', serif;
+  font-size: 120px;
+  color: rgba(201,168,76,0.05);
+  line-height: 1;
+}
+.historia-text p {
+  font-size: clamp(14px, 1.8vw, 17px);
+  line-height: 1.9;
+  color: rgba(212,184,150,0.75);
+  position: relative;
+}
+.historia-highlight {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+/* ORGANIGRAMA */
+#organigrama {
+  background: var(--dark);
+}
+.org-wrapper {
+  max-width: 980px;
+  margin: 60px auto 0;
+}
+.org-ceo {
+  display: flex; justify-content: center;
+  margin-bottom: 40px;
+}
+.org-ceo-group {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.org-card {
+  background: linear-gradient(135deg, var(--dark2), var(--dark3));
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 16px;
+  padding: 24px 32px;
+  text-align: center;
+  transition: all 0.3s;
+  min-width: 200px;
+}
+.org-card:hover { border-color: var(--gold); box-shadow: var(--glow); transform: translateY(-4px); }
+.org-card.ceo {
+  border-color: rgba(201,168,76,0.5);
+  background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(139,105,20,0.1));
+  padding: 28px 36px 24px;
+}
+.org-card-role {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.org-card-name {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  color: var(--white);
+}
+
+/* ORG PHOTOS */
+.org-photo {
+  width: 86px; height: 86px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  box-shadow: var(--glow);
+  transition: all 0.3s;
+}
+.org-card:hover .org-photo { box-shadow: var(--glow-strong); }
+.org-photo img {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 2px solid var(--dark);
+}
+.org-card.ceo .org-photo {
+  width: 110px; height: 110px;
+  margin-bottom: 16px;
+}
+.org-photo.placeholder {
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, rgba(201,168,76,0.25), rgba(201,168,76,0.05));
+}
+.org-photo.placeholder span {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--gold-light);
+}
+.org-line {
+  width: 2px;
+  background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.2));
+  height: 40px;
+  margin: 0 auto;
+}
+.org-branch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  position: relative;
+}
+.org-branch::before {
+  content: '';
+  position: absolute;
+  top: -20px; left: 25%; right: 25%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold), transparent);
+}
+.org-sub {
+  display: flex; flex-direction: column; align-items: center;
+}
+.org-sub-line {
+  width: 2px; height: 30px;
+  background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.3));
+  margin: 0 auto;
+}
+.org-sub-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  margin-top: 0;
+}
+.org-sub-cards .org-card { min-width: unset; padding: 16px; }
+.org-sub-cards .org-card-role { font-size: 9px; }
+.org-sub-cards .org-card-name { font-size: 12px; }
+.org-sub-cards .org-photo { width: 60px; height: 60px; margin-bottom: 10px; }
+.org-sub-cards .org-photo.placeholder span { font-size: 16px; }
+
+/* TEAM BANNER */
+.team-banner {
+  max-width: 980px;
+  margin: 80px auto 0;
+  text-align: center;
+}
+.team-banner-frame {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(201,168,76,0.3);
+  box-shadow: var(--glow);
+}
+.team-banner-frame img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  filter: saturate(1.05);
+}
+.team-banner-frame::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,10,0) 60%, rgba(10,10,10,0.55) 100%);
+}
+.team-banner-caption {
+  margin-top: 22px;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.team-banner-sub {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text);
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+}
+
+/* POLITICAS SECTION */
+#politicas {
+  background: var(--black);
+}
+.politicas-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.politicas-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+.politicas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.politicas-card {
+  background: linear-gradient(135deg, var(--dark2), var(--dark3));
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 20px;
+  padding: 32px 28px;
+  transition: all 0.4s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.politicas-card:hover {
+  border-color: rgba(201,168,76,0.4);
+  transform: translateY(-6px);
+  box-shadow: var(--glow);
+}
+.politicas-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.politicas-card:hover::before { transform: scaleX(1); }
+.politicas-card .card-number {
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.politicas-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.politicas-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(212,184,150,0.65);
+}
+.politicas-card .card-tag {
+  display: inline-block;
+  margin-top: 14px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+/* CONTACTO */
+#contacto {
+  background: var(--dark);
+}
+.contacto-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1000px;
+  margin: 60px auto 0;
+  align-items: start;
+}
+.contact-info { display: flex; flex-direction: column; gap: 30px; }
+.contact-item {
+  display: flex; align-items: flex-start; gap: 20px;
+}
+.contact-icon {
+  width: 48px; height: 48px;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.contact-text h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.contact-text p, .contact-text a {
+  font-size: 13px;
+  color: rgba(212,184,150,0.6);
+  text-decoration: none;
+}
+.contact-text a:hover { color: var(--gold); }
+
+.contact-form {
+  background: var(--dark2);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 24px;
+  padding: 40px;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%;
+  background: rgba(201,168,76,0.04);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 10px;
+  padding: 14px 18px;
+  color: var(--text);
+  font-family: 'Raleway', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color: rgba(201,168,76,0.4);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.05);
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-group select option { background: var(--dark2); }
+.form-submit {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  color: #000;
+  border: none;
+  padding: 16px;
+  border-radius: 30px;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: var(--glow);
+}
+.form-submit:hover { box-shadow: var(--glow-strong); transform: translateY(-2px); }
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(201,168,76,0.1);
+  padding: 60px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+.footer-tagline {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(212,184,150,0.4);
+  margin-bottom: 40px;
+}
+.footer-links {
+  display: flex; justify-content: center; gap: 40px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.footer-links a {
+  color: rgba(212,184,150,0.5);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-social {
+  display: flex; justify-content: center; gap: 16px;
+  margin-bottom: 40px;
+}
+.social-btn {
+  width: 44px; height: 44px;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+.social-btn:hover { background: var(--gold); color: #000; box-shadow: var(--glow); }
+.footer-copy {
+  font-size: 12px;
+  color: rgba(212,184,150,0.25);
+  letter-spacing: 1px;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 100px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--dark2);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold);
+  padding: 14px 28px;
+  border-radius: 40px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  z-index: 9999;
+  opacity: 0;
+  transition: all 0.4s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+  from { opacity:0; transform: translateY(30px); }
+  to { opacity:1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@keyframes fadeInRight {
+  from { opacity:0; transform: translateX(60px) translateY(-50%); }
+  to { opacity:1; transform: translateX(0) translateY(-50%); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* GLOW LINE SEPARATOR */
+.gold-line {
+  width: 80px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 20px auto;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .stats-bar { grid-template-columns: repeat(2,1fr); }
+  .proposito-grid { grid-template-columns: 1fr; }
+  .proposito-visual { display: none; }
+  .adn-cards { grid-template-columns: 1fr; }
+  .mv-grid { grid-template-columns: 1fr; }
+  .cultura-grid { grid-template-columns: 1fr; }
+  .contacto-inner { grid-template-columns: 1fr; }
+  .org-branch { grid-template-columns: 1fr; }
+  .org-branch::before { display: none; }
+  .org-ceo-group { gap: 24px; }
+  .team-banner { margin-top: 60px; }
+  .hero-mascot { display: none; }
+  section { padding: 70px 24px; }
+  .historia-text { padding: 36px 28px; }
+  footer { padding: 50px 24px; }
+  .carousel-slide { min-width: 280px; }
+  .politicas-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .stats-bar { grid-template-columns: repeat(2,1fr); padding: 24px; }
+  .stat-item { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.1); padding: 16px 0; }
+  .stat-item:nth-child(odd) { border-right: 1px solid rgba(201,168,76,0.1); }
+  nav { padding: 0 20px; }
+  .contact-form { padding: 28px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Particles Canvas -->
+<canvas id="particles"></canvas>
+
+<!-- Music Button -->
+<button id="music-btn" title="Reproducir música">
+  <i class="fas fa-music" id="music-icon"></i>
+</button>
+<audio id="bg-music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/08/02/audio_884fe92c21.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">AT</div>
+    <span class="nav-logo-text">Aura Talento</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#proposito">Propósito</a></li>
+    <li><a href="#adn">ADN</a></li>
+    <li><a href="#mision">Misión</a></li>
+    <li><a href="#cultura">Cultura</a></li>
+    <li><a href="#historia">Historia</a></li>
+    <li><a href="#organigrama">Equipo</a></li>
+    <li><a href="#politicas">Políticas</a></li>
+    <li><a href="#contacto" class="nav-cta">Contáctanos</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#proposito" onclick="closeMobile()">Propósito</a>
+  <a href="#adn" onclick="closeMobile()">ADN</a>
+  <a href="#mision" onclick="closeMobile()">Misión & Visión</a>
+  <a href="#cultura" onclick="closeMobile()">Cultura</a>
+  <a href="#historia" onclick="closeMobile()">Historia</a>
+  <a href="#organigrama" onclick="closeMobile()">Equipo</a>
+  <a href="#politicas" onclick="closeMobile()">Políticas</a>
+  <a href="#contacto" onclick="closeMobile()">Contáctanos</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-star"></i>
+      Consultora de Talento Humano
+      <i class="fas fa-star"></i>
+    </div>
+    <h1 class="hero-title">AURA<br><span>TALENTO</span></h1>
+    <p class="hero-sub">Donde el Potencial se Encuentra con su Propósito</p>
+    <p class="hero-desc">No llenamos vacantes. Conectamos el talento humano con su verdadero lugar, donde no solo sea útil, sino también valorado, escuchado y desarrollado.</p>
+    <div class="hero-btns">
+      <a href="#contacto" class="btn-primary"><i class="fas fa-rocket"></i> Trabaja con Nosotras</a>
+      <a href="#proposito" class="btn-secondary"><i class="fas fa-play-circle"></i> Conoce más</a>
+    </div>
+  </div>
+  <div class="hero-mascot">🌟</div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <span class="stat-num" data-target="100">0</span>
+    <div class="stat-label">Talentos Conectados</div>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-num" data-target="50">0</span>
+    <div class="stat-label">Empresas Aliadas</div>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-num" data-target="4">0</span>
+    <div class="stat-label">Fundadoras Visionarias</div>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-num" data-target="98">0</span>
+    <div class="stat-label">% Satisfacción</div>
+  </div>
+</div>
+
+<!-- CAROUSEL -->
+<section id="carousel-section">
+  <div class="carousel-title">
+    <div class="section-label">Nuestros Servicios</div>
+    <h2 class="section-title">Lo que <span>Hacemos</span></h2>
+    <div class="gold-line"></div>
+  </div>
+  <div class="carousel-wrapper">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide">
+        <div class="carousel-slide-inner">
+          <div class="slide-icon"><i class="fas fa-search"></i></div>
+          <div class="slide-content">
+            <h3>Selección de Talento</h3>
+            <p>Procesos de reclutamiento centrados en la persona, combinando evaluación por competencias y cultura organizacional.</p>
+          </div>
+          <span class="slide-tag">Core Service</span>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <div class="carousel-slide-inner">
+          <div class="slide-icon"><i class="fas fa-brain"></i></div>
+          <div class="slide-content">
+            <h3>Psicología Organizacional</h3>
+            <p>Prácticas basadas en evidencia para gestión del talento y bienestar laboral con enfoque humanista.</p>
+          </div>
+          <span class="slide-tag">Especialidad</span>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <div class="carousel-slide-inner">
+          <div class="slide-icon"><i class="fas fa-heart"></i></div>
+          <div class="slide-content">
+            <h3>Bienestar Laboral</h3>
+            <p>Integramos el desarrollo del talento con el bienestar emocional, promoviendo entornos donde las personas crecen.</p>
+          </div>
+          <span class="slide-tag">Bienestar</span>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <div class="carousel-slide-inner">
+          <div class="slide-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="slide-content">
+            <h3>Desarrollo Organizacional</h3>
+            <p>Acompañamos a las empresas en la construcción de equipos alineados, comprometidos y auténticos.</p>
+          </div>
+          <span class="slide-tag">Estrategia</span>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <div class="carousel-slide-inner">
+          <div class="slide-icon"><i class="fas fa-users"></i></div>
+          <div class="slide-content">
+            <h3>Cultura Corporativa</h3>
+            <p>Diseñamos culturas que potencian el talento, fomentan el bienestar y generan crecimiento sostenible.</p>
+          </div>
+          <span class="slide-tag">Cultura</span>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <div class="carousel-slide-inner">
+          <div class="slide-icon"><i class="fas fa-star"></i></div>
+          <div class="slide-content">
+            <h3>Consultoría de Propósito</h3>
+            <p>Reconectamos el talento con su verdadero lugar donde no solo sea útil, sino valorado y desarrollado.</p>
+          </div>
+          <span class="slide-tag">Premium</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="carousel-controls">
+    <button class="carousel-btn" id="carouselPrev"><i class="fas fa-chevron-left"></i></button>
+    <div class="carousel-dots" id="carouselDots"></div>
+    <button class="carousel-btn" id="carouselNext"><i class="fas fa-chevron-right"></i></button>
+  </div>
+</section>
+
+<!-- PROPOSITO -->
+<section id="proposito">
+  <div class="proposito-grid">
+    <div class="reveal">
+      <div class="section-label">Nuestra Razón de Ser</div>
+      <h2 class="section-title">Nuestro <span>Propósito</span></h2>
+      <div class="gold-line" style="margin:16px 0;"></div>
+      <div class="proposito-quote">
+        <p>Creemos que el trabajo no debería apagar a las personas, sino permitirles crecer.</p>
+      </div>
+      <p class="section-desc">No creemos en procesos fríos ni en culturas que desgastan. Creemos en personas con esencia, en empresas con propósito y en conexiones que realmente transforman. No llenamos vacantes, conectamos potencial con oportunidades reales.</p>
+      <br><br>
+      <a href="#contacto" class="btn-primary" style="display:inline-flex;">
+        <i class="fas fa-handshake"></i> Únete a Nosotros
+      </a>
+    </div>
+    <div class="proposito-visual reveal">
+      <div class="proposito-circle">
+        <div class="proposito-circle-inner">
+          <div class="proposito-emoji">✨</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADN -->
+<section id="adn">
+  <div style="text-align:center;" class="reveal">
+    <div class="section-label">Identidad Organizacional</div>
+    <h2 class="section-title">Nuestro <span>ADN</span></h2>
+    <div class="gold-line"></div>
+    <p class="section-desc" style="margin: 16px auto 0;">Somos facilitadores de conexiones auténticas entre las personas y organizaciones con propósito.</p>
+  </div>
+  <div class="adn-cards">
+    <div class="adn-card reveal">
+      <div class="adn-icon"><i class="fas fa-flask"></i></div>
+      <h3>Fundamento</h3>
+      <p>Prácticas basadas en evidencia en gestión del talento, psicología organizacional y bienestar laboral, integradas con un enfoque humanista.</p>
+    </div>
+    <div class="adn-card reveal">
+      <div class="adn-icon"><i class="fas fa-compass"></i></div>
+      <h3>Base</h3>
+      <p>Procesos de selección y desarrollo centrados en la persona, combinando evaluación por competencias, cultura organizacional y alineación de propósito.</p>
+    </div>
+    <div class="adn-card reveal">
+      <div class="adn-icon"><i class="fas fa-leaf"></i></div>
+      <h3>Enfoque</h3>
+      <p>Integramos el desarrollo del talento con el bienestar emocional, promoviendo entornos laborales donde las personas puedan crecer y desplegar su esencia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MISION & VISION -->
+<section id="mision">
+  <div style="text-align:center;" class="reveal">
+    <div class="section-label">Dirección Estratégica</div>
+    <h2 class="section-title">Misión & <span>Visión</span></h2>
+    <div class="gold-line"></div>
+  </div>
+  <div class="mv-grid">
+    <div class="mv-card reveal">
+      <div class="mv-card-bg"></div>
+      <div class="mv-tag"><i class="fas fa-bullseye"></i> Visión</div>
+      <h3>Ser una firma referente en la transformación del talento humano</h3>
+      <p>Reconocida por humanizar los procesos de selección y por construir organizaciones donde las personas no solo trabajen, sino trasciendan. Aspiramos a impactar empresas que entiendan que su verdadero valor está en su gente, creando culturas que potencien el talento, fomenten el bienestar y generen crecimiento sostenible.</p>
+    </div>
+    <div class="mv-card reveal">
+      <div class="mv-card-bg"></div>
+      <div class="mv-tag"><i class="fas fa-rocket"></i> Misión</div>
+      <h3>Revelar y conectar el verdadero potencial de las personas</h3>
+      <p>Diseñamos procesos de talento humanos, estratégicos y conscientes, donde cada decisión va más allá de cubrir una posición. Buscamos generar bienestar, sentido de pertenencia y crecimiento sostenible. Acompañamos a las empresas en la construcción de equipos alineados, comprometidos y auténticos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CULTURA -->
+<section id="cultura">
+  <div style="text-align:center;" class="reveal">
+    <div class="section-label">Valores que nos Definen</div>
+    <h2 class="section-title">Nuestra <span>Cultura</span></h2>
+    <div class="gold-line"></div>
+  </div>
+  <div class="cultura-grid">
+    <div class="cultura-card reveal">
+      <div class="cultura-num">01</div>
+      <div class="cultura-text">
+        <h3>Conexión con Propósito</h3>
+        <p>Cada acción que realizamos tiene sentido. Trabajamos alineando lo que las personas son con lo que las organizaciones necesitan.</p>
+      </div>
+    </div>
+    <div class="cultura-card reveal">
+      <div class="cultura-num">02</div>
+      <div class="cultura-text">
+        <h3>Confianza y Libertad Responsable</h3>
+        <p>Creemos en la autonomía. Las personas gestionan su trabajo con responsabilidad, sin control excesivo, basados en la confianza.</p>
+      </div>
+    </div>
+    <div class="cultura-card reveal">
+      <div class="cultura-num">03</div>
+      <div class="cultura-text">
+        <h3>Crecimiento Consciente</h3>
+        <p>Impulsamos el desarrollo continuo, no solo profesional, sino también personal y emocional.</p>
+      </div>
+    </div>
+    <div class="cultura-card reveal">
+      <div class="cultura-num">04</div>
+      <div class="cultura-text">
+        <h3>Impacto Humano Real</h3>
+        <p>Buscamos generar cambios que se sientan, no solo que se midan. Nuestro trabajo transforma experiencias laborales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section id="historia">
+  <div class="historia-inner">
+    <div class="reveal">
+      <div class="section-label">Quiénes Somos</div>
+      <h2 class="section-title">Nuestra <span>Historia</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="historia-text reveal">
+      <p>Aura Talento no nació en una oficina, sino en conversaciones largas, entre apuntes, sueños y una incomodidad que no podíamos ignorar. Somos <span class="historia-highlight">cuatro mujeres de una misma universidad</span>, formadas en la misma carrera, pero unidas por algo más profundo: la certeza de que el mundo laboral no estaba funcionando como debería.<br><br>
+      Mientras aprendíamos teorías, observábamos una realidad distinta: personas talentosas en lugares donde no eran valoradas, equipos que sobrevivían pero no crecían, y procesos de selección fríos donde el ser humano quedaba en segundo plano.<br><br>
+      Entonces nos hicimos una pregunta que lo cambió todo: <span class="historia-highlight">¿y si el problema no es el talento, sino dónde lo están poniendo?</span> Ahí comenzó todo. Así nació Aura Talento, no como una empresa más de reclutamiento, sino como un espacio donde el talento es visto, entendido y ubicado donde realmente puede brillar.<br><br>
+      <span class="historia-highlight">Eso es Aura Talento. Y esto… recién empieza.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIGRAMA -->
+<section id="organigrama">
+  <div style="text-align:center;" class="reveal">
+    <div class="section-label">Nuestro Equipo</div>
+    <h2 class="section-title"><span>Organigrama</span></h2>
+    <div class="gold-line"></div>
+  </div>
+  <div class="org-wrapper">
+    <div class="org-ceo reveal">
+      <div class="org-ceo-group">
+        <div class="org-card ceo">
+          <div class="org-photo">
+            <img src="images/team-rut.jpg" alt="Rut Sánchez Taipe — Dirección General">
+          </div>
+          <div class="org-card-role">Dirección General (CEO)</div>
+          <div class="org-card-name">Rut Sánchez Taipe</div>
+        </div>
+        <div class="org-card ceo">
+          <div class="org-photo">
+            <img src="images/team-siomara.jpg" alt="Siomara Naula — Dirección General">
+          </div>
+          <div class="org-card-role">Dirección General (CEO)</div>
+          <div class="org-card-name">Siomara Naula</div>
+        </div>
+      </div>
+    </div>
+    <div class="org-line reveal"></div>
+    <div class="org-branch reveal">
+      <div class="org-sub">
+        <div class="org-card">
+          <div class="org-photo">
+            <img src="images/team-yaquelin.jpg" alt="Huillcas Huayra Tavita Yaquelin — Subgerente de Gestión de Talento">
+          </div>
+          <div class="org-card-role">Subgerente de Gestión de Talento</div>
+          <div class="org-card-name">Huillcas Huayra Tavita Yaquelin</div>
+        </div>
+        <div class="org-sub-line"></div>
+        <div class="org-sub-cards">
+          <div class="org-card">
+            <div class="org-photo placeholder"><span>SP</span></div>
+            <div class="org-card-role">Jefe de Selección</div>
+            <div class="org-card-name">Santiago Pérez Rivera</div>
+          </div>
+          <div class="org-card">
+            <div class="org-photo placeholder"><span>CG</span></div>
+            <div class="org-card-role">Especialista en Selección</div>
+            <div class="org-card-name">Carla Gómez Vargas</div>
+          </div>
+        </div>
+      </div>
+      <div class="org-sub">
+        <div class="org-card">
+          <div class="org-photo">
+            <img src="images/team-meylin.jpg" alt="Cuyutupac Terbullino, Meylin — Subgerente de Cultura y Desarrollo">
+          </div>
+          <div class="org-card-role">Subgerente de Cultura y Desarrollo</div>
+          <div class="org-card-name">Cuyutupac Terbullino, Meylin</div>
+        </div>
+        <div class="org-sub-line"></div>
+        <div class="org-sub-cards">
+          <div class="org-card">
+            <div class="org-photo placeholder"><span>MS</span></div>
+            <div class="org-card-role">Analista de Cultura Organizacional</div>
+            <div class="org-card-name">Matías Suárez Delgado</div>
+          </div>
+          <div class="org-card">
+            <div class="org-photo placeholder"><span>VH</span></div>
+            <div class="org-card-role">Coordinador de Bienestar Laboral</div>
+            <div class="org-card-name">Valentina Herrera López</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM CLOSING BANNER -->
+  <div class="team-banner reveal">
+    <div class="team-banner-frame">
+      <img src="images/team-grupal.jpg" alt="Equipo Aura Talento">
+    </div>
+    <div class="team-banner-caption">El Equipo Aura Talento</div>
+    <p class="team-banner-sub">Donde el Potencial se Encuentra con su Propósito</p>
+  </div>
+</section>
+
+<!-- POLITICAS SECTION (integrada) -->
+<section id="politicas">
+  <div class="politicas-wrapper">
+    <div class="politicas-header reveal">
+      <div class="section-label">Portal Documental</div>
+      <h2 class="section-title">Biblioteca de <span>Políticas</span></h2>
+      <div class="gold-line"></div>
+      <p class="section-desc" style="margin: 14px auto;">10 documentos · 2026 · Confidencial Alta Gerencia</p>
+    </div>
+
+    <div class="politicas-grid">
+      <div class="politicas-card reveal">
+        <div class="card-number">AT-GH-POL-01-V2</div>
+        <h3>Compensación y Beneficios</h3>
+        <p>Marco filosófico, metodología Martha Alles, bandas salariales, gobernanza y KPIs financieros.</p>
+        <span class="card-tag">Remuneración</span>
+      </div>
+
+      <div class="politicas-card reveal">
+        <div class="card-number">AT-GH-POL-04-V2</div>
+        <h3>Marca Empleadora</h3>
+        <p>EVP, reputación corporativa, reglamento de calidad de experiencia del candidato e IRM.</p>
+        <span class="card-tag">Employer Branding</span>
+      </div>
+
+      <div class="politicas-card reveal">
+        <div class="card-number">AT-GH-POL-03-V2</div>
+        <h3>Clima Laboral y Motivación</h3>
+        <p>Ergonomía cognitiva, eNPS, protocolo de intervención, salario emocional e IFC.</p>
+        <span class="card-tag">Bienestar</span>
+      </div>
+
+      <div class="politicas-card reveal">
+        <div class="card-number">Línea de Carrera</div>
+        <h3>Plan de Carrera</h3>
+        <p>Dos rutas: Gestión de Talento y Cultura &amp; Desarrollo. Matriz organizacional y sucesión.</p>
+        <span class="card-tag">Desarrollo</span>
+      </div>
+
+      <div class="politicas-card reveal">
+        <div class="card-number">Política General</div>
+        <h3>Beneficios y Compensaciones</h3>
+        <p>Compensación total, estructura jerárquica, incentivos variables y salario emocional.</p>
+        <span class="card-tag">Compensación</span>
+      </div>
+
+      <div class="politicas-card reveal">
+        <div class="card-number">AT-GH-POL-05-V2</div>
+        <h3>Beneficios Sociales</h3>
+        <p>Marco legal Perú, gratificaciones, CTS, vacaciones, asignación familiar y FlexTime.</p>
+        <span class="card-tag">Laboral</span>
+      </div>
+
+      <div class="politicas-card reveal">
+        <div class="card-number">AT-GH-POL-02-V2</div>
+        <h3>Evaluación 360°</h3>
+        <p>Sistema APO + BARS, ciclo anual multidimensional y matriz de rendimiento vinculante.</p>
+        <span class="card-tag">Desempeño</span>
+      </div>
+
+      <div class="politicas-card reveal">
+        <div class="card-number">Blueprint Matrix</div>
+        <h3>Evaluación de Desempeño</h3>
+        <p>Tracks de carrera, diagnostic cheat sheet, KPIs y mutual value proposition.</p>
+        <span class="card-tag">Métrica</span>
+      </div>
+
+      <div class="politicas-card reveal">
+        <div class="card-number">Plan de Prevención</div>
+        <h3>Prevención Hostigamiento</h3>
+        <p>Tolerancia cero, objetivos, alcance, actividades anuales, procedimiento e indicadores.</p>
+        <span class="card-tag">Ética</span>
+      </div>
+
+      <div class="politicas-card reveal">
+        <div class="card-number">PMCD-AURA</div>
+        <h3>Plan de Capacitación</h3>
+        <p>Diagnóstico organizacional, plan Q3-Q4, insumos pedagógicos y programas de liderazgo.</p>
+        <span class="card-tag">Formación</span>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:40px;">
+      <a href="#contacto" class="btn-primary" style="display:inline-flex;">
+        <i class="fas fa-file-alt"></i> Solicitar Documento Completo
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div style="text-align:center;" class="reveal">
+    <div class="section-label">Hablemos</div>
+    <h2 class="section-title">Ponte en <span>Contacto</span></h2>
+    <div class="gold-line"></div>
+    <p class="section-desc" style="margin: 14px auto;">¿Lista/o para conectar tu potencial con su propósito? Escríbenos.</p>
+  </div>
+  <div class="contacto-inner">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contact-text">
+          <h4>Ubicación</h4>
+          <p>Huancayo, Junín, Perú</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <div class="contact-text">
+          <h4>Email</h4>
+          <a href="mailto:hola@auratalento.pe">hola@auratalento.pe</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="contact-text">
+          <h4>WhatsApp</h4>
+          <a href="https://wa.me/51999999999" target="_blank">+51 999 999 999</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+        <div class="contact-text">
+          <h4>LinkedIn</h4>
+          <a href="#" target="_blank">Aura Talento</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+        <div class="contact-text">
+          <h4>Instagram</h4>
+          <a href="#" target="_blank">@auratalento</a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label>Nombre completo</label>
+        <input type="text" placeholder="Tu nombre">
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" placeholder="tu@email.com">
+      </div>
+      <div class="form-group">
+        <label>Eres</label>
+        <select>
+          <option value="">Selecciona...</option>
+          <option>Empresa buscando talento</option>
+          <option>Profesional buscando oportunidad</option>
+          <option>Aliado estratégico</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensaje</label>
+        <textarea placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">
+        <i class="fas fa-paper-plane" style="margin-right:8px;"></i>Enviar Mensaje
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AURA TALENTO</div>
+  <p class="footer-tagline">Donde el Potencial se Encuentra con su Propósito</p>
+  <div class="footer-links">
+    <a href="#proposito">Propósito</a>
+    <a href="#adn">ADN</a>
+    <a href="#mision">Misión</a>
+    <a href="#cultura">Cultura</a>
+    <a href="#historia">Historia</a>
+    <a href="#organigrama">Equipo</a>
+    <a href="#politicas">Políticas</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <div class="footer-social">
+    <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+    <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+    <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+  </div>
+  <div class="gold-line" style="margin-bottom:24px;"></div>
+  <p class="footer-copy">© 2025 Aura Talento. Todos los derechos reservados. Huancayo, Perú.</p>
+</footer>
+
+<script>
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx-6+'px'; cursor.style.top=my-6+'px'; });
+function animRing() { rx+=(mx-rx-18)*0.12; ry+=(my-ry-18)*0.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); }
+animRing();
+document.querySelectorAll('a,button,.carousel-btn,.editor-btn,.social-btn').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.transform='scale(1.8)'; ring.style.borderColor='rgba(201,168,76,0.8)'; });
+  el.addEventListener('mouseleave', () => { ring.style.transform='scale(1)'; ring.style.borderColor=''; });
+});
+
+// ===== PARTICLES =====
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, pts=[];
+function resizeCanvas() { W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+for(let i=0;i<80;i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5,a:Math.random()});
+function drawParticles() {
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p => {
+    p.x+=p.vx; p.y+=p.vy; p.a+=0.005;
+    if(p.x<0||p.x>W) p.vx*=-1;
+    if(p.y<0||p.y>H) p.vy*=-1;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(201,168,76,${0.1+0.15*Math.sin(p.a)})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ===== NAV =====
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY>50); });
+document.getElementById('hamburger').addEventListener('click', function() {
+  this.classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+function closeMobile() {
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ===== MUSIC =====
+const music = document.getElementById('bg-music');
+const icon = document.getElementById('music-icon');
+let playing = false, started = false;
+document.getElementById('music-btn').addEventListener('click', () => {
+  if(!started) { started=true; }
+  if(playing) { music.pause(); icon.className='fas fa-music'; playing=false; }
+  else {
+    music.play().catch(()=>{});
+    icon.className='fas fa-pause';
+    playing=true;
+  }
+});
+// Auto-play on first user interaction
+document.addEventListener('click', function handler() {
+  if(!started && !playing) {
+    music.volume=0.25;
+    music.play().then(() => { icon.className='fas fa-pause'; playing=true; started=true; }).catch(()=>{});
+  }
+  document.removeEventListener('click', handler);
+}, { once: true });
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===== REVEAL =====
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => { if(e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), 100); } });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// ===== COUNTER =====
+const counters = document.querySelectorAll('.stat-num');
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting && !e.target.dataset.done) {
+      e.target.dataset.done=1;
+      const target = +e.target.dataset.target;
+      let cur=0; const step = target/60;
+      const t = setInterval(() => {
+        cur+=step; if(cur>=target) { cur=target; clearInterval(t); }
+        e.target.textContent = Math.round(cur)+(target===98?'%':'+');
+      }, 20);
+    }
+  });
+}, {threshold:0.5});
+counters.forEach(c => counterObs.observe(c));
+
+// ===== CAROUSEL =====
+const track = document.getElementById('carouselTrack');
+const slides = track.querySelectorAll('.carousel-slide');
+const dotsContainer = document.getElementById('carouselDots');
+let current=0;
+slides.forEach((_,i) => {
+  const d=document.createElement('div');
+  d.className='carousel-dot'+(i===0?' active':'');
+  d.onclick=()=>goTo(i);
+  dotsContainer.appendChild(d);
+});
+function slideWidth() { return slides[0].offsetWidth+24; }
+function goTo(n) {
+  current=Math.max(0,Math.min(n,slides.length-1));
+  track.style.transform=`translateX(-${current*slideWidth()}px)`;
+  dotsContainer.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active',i===current));
+}
+document.getElementById('carouselPrev').onclick=()=>goTo(current-1);
+document.getElementById('carouselNext').onclick=()=>goTo(current+1);
+setInterval(()=>goTo(current<slides.length-1?current+1:0),4000);
+
+// ===== CONTACT FORM =====
+function handleSubmit() {
+  const inputs = document.querySelectorAll('.contact-form input, .contact-form textarea, .contact-form select');
+  let valid=true;
+  inputs.forEach(i => { if(!i.value.trim()) valid=false; });
+  if(!valid) { showToast('⚠️ Por favor completa todos los campos'); return; }
+  showToast('✅ ¡Mensaje enviado! Te contactaremos pronto.');
+  inputs.forEach(i => i.value='');
+}
+</script>
+</body>
+</html>
